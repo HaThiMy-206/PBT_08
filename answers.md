@@ -181,3 +181,23 @@ Bản chất của Spread Operator (...): Chỉ thực hiện Shallow Copy (Sao 
 Tuy nhiên, đối với các thuộc tính phức tạp dạng lồng nhau (Nested Object) như thuộc tính specs, toán tử ... Chỉ sao chép cái địa chỉ vùng nhớ (tham chiếu - reference) của nó sang object mới mà thôi.
 
 Lúc này, cả product.specs và copy.specs đều đang trỏ chung vào cùng một ngôi nhà dữ liệu trên bộ nhớ Heap. Do đó, khi bạn sửa đổi dữ liệu qua object copy, object gốc product cũng sẽ bị sửa đổi theo y hệt.
+
+## PHẦN C — SUY LUẬN & DEBUG (20 điểm)
+
+## Câu C1 (10đ) — Refactor Code
+
+### Đoạn code sau khi Refactor (Sử dụng Method Chaining + Arrow Functions + Destructuring)
+
+```javascript
+const processOrders = orders => 
+    orders
+        .filter(({ status, total }) => status === "completed" && total > 100000)
+        .map(({ id, customer, total }) => ({
+            id,
+            customer,
+            total,
+            discount: total * 0.1,
+            finalTotal: total * 0.9
+        }))
+        .sort((a, b) => b.finalTotal - a.finalTotal);
+```
