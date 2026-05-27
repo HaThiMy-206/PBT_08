@@ -117,3 +117,39 @@ Mỗi lượt lặp, JavaScript Engine lại tạo ra một biến j mới tinh 
 Khi setTimeout chạy
 Sau 200ms, các callback chạy lên. Vì mỗi hàm callback tạo ra một Closure giữ riêng tham chiếu đến biến j độc lập của từng lượt lặp ("chụp lại" khoảnh khắc đó), chúng in ra đúng các giá trị: 0, 1, 2.
 ```
+## Câu A3 (5đ) — Array Methods
+
+Giả định mảng ban đầu: `const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];`
+
+### 1. Lấy các số chẵn
+```javascript
+const soChan = nums.filter(n => n % 2 === 0);
+```
+### 2. Nhân mỗi số với 3
+```
+const nhanBa = nums.map(n => n * 3);
+```
+### 3. Tính tổng tất cả
+```
+const tong = nums.reduce((acc, n) => acc + n, 0);
+```
+### 4. Tìm số đầu tiên > 7
+```
+const dauTienLonHon7 = nums.find(n => n > 7);
+```
+### 5. Kiểm tra CÓ số > 10 không
+```
+const coSoLonHon10 = nums.some(n => n > 10);
+```
+### 6. Kiểm tra TẤT CẢ đều > 0
+```
+const tatCaLonHon0 = nums.every(n => n > 0);
+```
+### 7. Tạo mảng "Số X là [chẵn/lẻ]"
+```
+const chuoiChanLe = nums.map(n => `Số ${n} là ${n % 2 === 0 ? "chẵn" : "lẻ"}`);
+```
+### 8. Đảo ngược mảng (không mutate mảng gốc)
+```
+const daoNguoc = [...nums].reverse(); // Sử dụng Spread Operator [...] để nhân bản trước khi đảo ngược
+```
