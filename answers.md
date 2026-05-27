@@ -153,3 +153,31 @@ const chuoiChanLe = nums.map(n => `Số ${n} là ${n % 2 === 0 ? "chẵn" : "l�
 ```
 const daoNguoc = [...nums].reverse(); // Sử dụng Spread Operator [...] để nhân bản trước khi đảo ngược
 ```
+## Câu A4 (5đ) — Object Destructuring & Spread
+
+### 1. Dự đoán Output
+
+```javascript
+console.log(name, price, ram, color);  // → iPhone 16 25990000 8 Titan
+console.log(specs);                     // → ❌ ReferenceError: specs is not defined
+
+console.log(updated.price);            // → 23990000
+console.log(updated.sale);             // → true
+console.log(product.price);            // → 25990000 (Mảng gốc KHÔNG đổi)
+
+console.log(product.specs.ram);        // → 16 (Gốc BỊ ĐỔI theo!)
+```
+#### Tại sao console.log(specs) lại dính lỗi ReferenceError?
+Khi bạn viết cú pháp destructuring lồng nhau: const { specs: { ram, color } } = product;
+
+Bản chất dấu hai chấm : ở đây đóng vai trò là phép đổi hướng (mapping). JavaScript sẽ tìm đến thuộc tính specs, nhưng nó chỉ giải nén và tạo ra hai biến mới là ram và color.
+
+Bản thân chữ specs ở đây chỉ là đường dẫn cấu trúc chứ không được khởi tạo như một biến. Do đó, cố tình gọi specs sẽ lập tức ăn lỗi chưa định nghĩa.
+#### Tại sao sửa copy.specs.ram = 16 lại làm thay đổi luôn cả product.specs.ram của object gốc?
+Bản chất của Spread Operator (...): Chỉ thực hiện Shallow Copy (Sao chép nông). Nghĩa là nó chỉ sao chép giá trị của các thuộc tính ở tầng cấp độ 1 (tầng cao nhất).
+
+Đối với các thuộc tính là kiểu dữ liệu nguyên thủy (Primitive) như name (String) hay price (Number), giá trị của chúng sẽ được sao chép hoàn toàn sang ô nhớ mới độc lập. Vì vậy, thay đổi updated.price không làm ảnh hưởng đến product.price gốc.
+
+Tuy nhiên, đối với các thuộc tính phức tạp dạng lồng nhau (Nested Object) như thuộc tính specs, toán tử ... Chỉ sao chép cái địa chỉ vùng nhớ (tham chiếu - reference) của nó sang object mới mà thôi.
+
+Lúc này, cả product.specs và copy.specs đều đang trỏ chung vào cùng một ngôi nhà dữ liệu trên bộ nhớ Heap. Do đó, khi bạn sửa đổi dữ liệu qua object copy, object gốc product cũng sẽ bị sửa đổi theo y hệt.
